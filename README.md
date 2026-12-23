@@ -17,7 +17,7 @@ Each one has its own switch and its own speed slider.
 | Control + ← / → | No |
 | Command + Tab to an app on another desktop | No |
 
-**Recommended speed: ×12.** At this speed switching feels the smoothest and most comfortable. This was judged on a 120 Hz MacBook Pro display; on a 60 Hz display you may prefer a slightly different value. A swipe faster than the slider setting keeps the speed of your fingers.
+**Recommended speed: ×9 to ×12.** In my own testing this range is the smoothest and the most pleasant to the eye. I tested on a 120 Hz MacBook Pro display; on a 60 Hz display you may prefer a slightly different value. A swipe faster than the slider setting keeps the speed of your fingers.
 
 ## Install
 
@@ -26,7 +26,7 @@ Requires macOS 11 or later. Built for Apple silicon (M1 and newer) and Intel.
 1. Download **FastSwipe.zip** from the [latest release](../../releases/latest), unzip it and move **FastSwipe** to Applications.
 2. Open it. The app is not notarized by Apple, so macOS will block it the first time. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 3. Turn on **FastSwipe** in **System Settings → Privacy & Security → Accessibility**. Without this, macOS does not let an app change swipes.
-4. Click the hare in the menu bar and choose your speed. **We recommend ×12**: it feels the smoothest and most comfortable.
+4. Click the hare in the menu bar and choose your speed. **×9 to ×12** is a good place to start.
 
 To start it automatically, choose **Open at Login** in the menu (macOS 13 or later).
 
