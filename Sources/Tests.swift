@@ -24,6 +24,7 @@ func selfTest() -> Bool {
     check("flick goes on", landing(progress: 0.1, velocity: 3) == 1 && landing(progress: -0.1, velocity: -3) == -1)
     check("flick back returns", landing(progress: 0.4, velocity: -3) == 0)
     check("slow release picks the nearer side", landing(progress: 0.3, velocity: 0) == 0 && landing(progress: -0.7, velocity: 0) == -1)
+    check("screen progress is sane", screenProgress >= 0.5 && screenProgress <= 3)
     let at = stride(from: 0.0, through: 0.12, by: 0.01).map { Glider.distance(at: $0, initial: 4, speed: 10) }
     let moves = zip(at.dropFirst(), at).map { $0 - $1 }
     check("starts at finger speed", abs(moves[0] - 0.04) < 0.01)

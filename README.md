@@ -17,6 +17,8 @@ Each one has its own switch and its own speed slider.
 | Control + ← / → | No |
 | Command + Tab to an app on another desktop | No |
 
+**Recommended speed: ×12.** At this speed switching feels the smoothest and most comfortable. This was judged on a 120 Hz MacBook Pro display; on a 60 Hz display you may prefer a slightly different value. A swipe faster than the slider setting keeps the speed of your fingers.
+
 ## Install
 
 Requires macOS 11 or later. Built for Apple silicon (M1 and newer) and Intel.
@@ -24,7 +26,7 @@ Requires macOS 11 or later. Built for Apple silicon (M1 and newer) and Intel.
 1. Download **FastSwipe.zip** from the [latest release](../../releases/latest), unzip it and move **FastSwipe** to Applications.
 2. Open it. The app is not notarized by Apple, so macOS will block it the first time. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 3. Turn on **FastSwipe** in **System Settings → Privacy & Security → Accessibility**. Without this, macOS does not let an app change swipes.
-4. Click the hare in the menu bar and choose your speed.
+4. Click the hare in the menu bar and choose your speed. **We recommend ×12**: it feels the smoothest and most comfortable.
 
 To start it automatically, choose **Open at Login** in the menu (macOS 13 or later).
 
@@ -49,6 +51,12 @@ Prefer to build it yourself? Install the Xcode command line tools and run `./bui
 ## How it works
 
 While your fingers are on the trackpad, the Dock moves the screen exactly with them. The slow part starts when you let go. FastSwipe holds back the "let go" event, carries the screen the rest of the way itself, one step per display refresh, and only then releases it. There is almost nothing left for the Dock to slow down.
+
+**Does the screen jump or bounce slightly at the end?** The travel distance was measured on one Mac. You can adjust it in Terminal, with no restart needed: raise the number if the screen jumps forward at the end, lower it if it goes too far and comes back.
+
+```sh
+defaults write io.github.dredd-png.fastswipe screenProgress -float 1.25
+```
 
 ## Languages
 

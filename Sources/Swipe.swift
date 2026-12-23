@@ -36,7 +36,16 @@ func makeSwipe(motion: Int64 = horizontal, own: Bool = true) -> CGEvent? {
     return e
 }
 
-/// Where a released swipe should end up: -1 or 1 for the neighbour, 0 to go back.
+/// Swipe progress that moves the picture by exactly one Space. Measured by eye: at 1.0 the
+/// screen has not arrived yet, and the Dock would jump over the rest. To fine-tune:
+/// defaults write io.github.dredd-png.fastswipe screenProgress -float 1.25
+var screenProgress: Double {
+    let v = UserDefaults.standard.double(forKey: "screenProgress")
+    return v >= 0.5 && v <= 3 ? v : 1.25
+}
+
+/// Where a released swipe should end up, in Spaces: -1 or 1 for the neighbour, 0 to go back.
+/// `p` is in Spaces too.
 func landing(progress p: Double, velocity v: Double) -> Double {
     if abs(v) > 0.3 { return v * p < 0 ? 0 : (v > 0 ? 1 : -1) }
     return abs(p) < 0.5 ? 0 : (p > 0 ? 1 : -1)
@@ -112,14 +121,14 @@ final class Glider {
     /// Takes over a released trackpad swipe. Returns false to let macOS finish it.
     func takeOver(_ e: CGEvent, speed: Double) -> Bool {
         let p = e.getDoubleValueField(fProgress), v = e.getDoubleValueField(fVelX)
-        let to = landing(progress: p, velocity: v)
-        guard abs(p) < 1 else { return false }
+        let full = screenProgress, to = landing(progress: p / full, velocity: v)
+        guard abs(p) < full else { return false }
         if to != 0 {   // at the first or last Space let macOS do its bounce
             guard let d = swipeDisplay(), let i = d.spaces.firstIndex(of: d.current),
                   d.spaces.indices.contains(i + Int(to)) else { return false }
         }
-        let g = current(), screens = max(speed * Glider.screensPerSecond, min(abs(v), 12))
-        queue.async { self.run(from: p, to: to, initial: abs(v), speed: screens, generation: g) }
+        let g = current(), rate = max(speed * Glider.screensPerSecond * full, min(abs(v), 12))
+        queue.async { self.run(from: p, to: to * full, initial: abs(v), speed: rate, generation: g) }
         return true
     }
 
@@ -133,7 +142,8 @@ final class Glider {
             }()
             if atEdge { return }
             post(phaseBegan, to * Double(Float.leastNonzeroMagnitude), 0)
-            run(from: 0, to: to, initial: 0, speed: speed * Glider.screensPerSecond, generation: current())
+            let full = screenProgress
+            run(from: 0, to: to * full, initial: 0, speed: speed * Glider.screensPerSecond * full, generation: current())
         }
     }
 }

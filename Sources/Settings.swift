@@ -23,7 +23,7 @@ final class Settings {
     init(store: UserDefaults?) {
         self.store = store
         for m in Mode.allCases {
-            speeds[m] = clampSpeed(store?.object(forKey: m.rawValue + "Speed") as? Double ?? 10)
+            speeds[m] = clampSpeed(store?.object(forKey: m.rawValue + "Speed") == nil ? 10 : store!.double(forKey: m.rawValue + "Speed"))
             on[m] = store?.object(forKey: m.rawValue + "On") as? Bool ?? m.onByDefault
         }
     }
