@@ -16,6 +16,9 @@ let delegate = App(Settings(store: .standard))
 if let path = value(after: "--live-test") {
     delegate.onReady = { DispatchQueue.global().asyncAfter(deadline: .now() + 1) { liveTest(delegate, path: path) } }
 }
+if let path = value(after: "--calibrate") {
+    delegate.onReady = { DispatchQueue.global().asyncAfter(deadline: .now() + 1) { calibrate(delegate, path: path) } }
+}
 app.delegate = delegate
 app.setActivationPolicy(.accessory)
 app.run()

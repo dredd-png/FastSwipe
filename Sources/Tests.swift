@@ -110,6 +110,43 @@ func liveTest(_ app: App, path: String) {
     log("DONE")
 }
 
+/// Finds the right screenProgress for this Mac: the closer it is, the less the Dock has left
+/// to do after a gentle release, so the sooner it settles. Needs Accessibility access.
+func calibrate(_ app: App, path: String) {
+    var out = ""
+    func log(_ s: String) { out += s + "\n"; try? out.write(toFile: path, atomically: true, encoding: .utf8) }
+    func index() -> Int { swipeDisplay().flatMap { d in d.spaces.firstIndex(of: d.current) } ?? -1 }
+    let start = index(), right = start + 1 < (swipeDisplay()?.spaces.count ?? 0)
+    let trials = [1.10, 1.15, 1.20, 1.225, 1.25, 1.275, 1.30].map { ($0, 1.0) } + [(1.25, 6.0), (1.25, 15.0), (1.25, 30.0)]
+    for (progress, velocity) in trials {
+        calibration = (progress, velocity)
+        var line = "progress \(progress) velocity \(velocity):"
+        for dir in [right, !right] {
+            var last = index(), flips: [String] = [], released: Date?
+            let lock = NSLock()
+            DispatchQueue.global(qos: .userInteractive).async {
+                app.glider.swipe(right: dir, speed: 10)
+                lock.lock(); released = Date(); lock.unlock()
+            }
+            let t0 = Date()
+            while Date().timeIntervalSince(t0) < 1.6 {
+                let i = index()
+                if i != last {
+                    lock.lock(); let r = released; lock.unlock()
+                    flips.append("\(last)->\(i) " + (r.map { "\(Int(Date().timeIntervalSince($0) * 1000)) ms after release" } ?? "before release"))
+                    last = i
+                }
+                usleep(2000)
+            }
+            line += "  [" + (flips.isEmpty ? "no change" : flips.joined(separator: ", ")) + "]"
+        }
+        log(line)
+    }
+    calibration = nil
+    log("end \(index()) start \(start)")
+    log("DONE")
+}
+
 /// Draws the menu rows for the README screenshot.
 func render(to path: String) {
     let s = Settings(store: nil)

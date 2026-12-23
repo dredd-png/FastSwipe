@@ -48,14 +48,20 @@ Prefer to build it yourself? Install the Xcode command line tools and run `./bui
 
 **The menu says "Needs Accessibility access" after an update?** macOS treats a new version as a different app. In the Accessibility list, remove FastSwipe with the **−** button, then open the app and turn it on again.
 
+## Problems, bugs, ideas
+
+Something does not work, or you do not like how it feels? Please [open an issue](https://github.com/dredd-png/FastSwipe/issues/new) and describe it. I will do my best to fix it.
+
+It helps to include your Mac model, macOS version, FastSwipe version and the speed you use. Issues are public, so please leave out personal information.
+
 ## How it works
 
 While your fingers are on the trackpad, the Dock moves the screen exactly with them. The slow part starts when you let go. FastSwipe holds back the "let go" event, carries the screen the rest of the way itself, one step per display refresh, and only then releases it. There is almost nothing left for the Dock to slow down.
 
-**Does the screen jump or bounce slightly at the end?** The travel distance was measured on one Mac. You can adjust it in Terminal, with no restart needed: raise the number if the screen jumps forward at the end, lower it if it goes too far and comes back.
+**Does the screen jump or bounce slightly at the end?** The travel distance was measured on one Mac. You can adjust it in Terminal, with no restart needed: raise the number a little if the screen jumps forward at the end, lower it if it goes too far and comes back. Small steps such as 0.02 are enough.
 
 ```sh
-defaults write io.github.dredd-png.fastswipe screenProgress -float 1.25
+defaults write io.github.dredd-png.fastswipe screenProgress -float 1.3125
 ```
 
 ## Languages

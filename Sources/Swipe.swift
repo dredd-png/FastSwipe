@@ -36,13 +36,24 @@ func makeSwipe(motion: Int64 = horizontal, own: Bool = true) -> CGEvent? {
     return e
 }
 
-/// Swipe progress that moves the picture by exactly one Space. Measured by eye: at 1.0 the
-/// screen has not arrived yet, and the Dock would jump over the rest. To fine-tune:
-/// defaults write io.github.dredd-png.fastswipe screenProgress -float 1.25
+/// Swipe progress that moves the picture by exactly one Space. Too low and the Dock jumps
+/// over the rest, too high and the screen bounces back. Measured with --calibrate. To fine-tune:
+/// defaults write io.github.dredd-png.fastswipe screenProgress -float 1.3125
 var screenProgress: Double {
+    if let c = calibration { return c.progress }
     let v = UserDefaults.standard.double(forKey: "screenProgress")
-    return v >= 0.5 && v <= 3 ? v : 1.25
+    return v >= 0.5 && v <= 3 ? v : 1.3125
 }
+
+/// Velocity reported when letting go at the end. Can be changed the same way.
+var releaseVelocity: Double {
+    if let c = calibration { return c.velocity }
+    let v = UserDefaults.standard.double(forKey: "releaseVelocity")
+    return v > 0 && v <= 400 ? v : 6
+}
+
+/// Set only while --calibrate runs.
+var calibration: (progress: Double, velocity: Double)?
 
 /// Where a released swipe should end up, in Spaces: -1 or 1 for the neighbour, 0 to go back.
 /// `p` is in Spaces too.
@@ -57,7 +68,6 @@ func landing(progress p: Double, velocity v: Double) -> Double {
 final class Glider {
     /// Screens per second at slider value 1; x10 crosses a whole screen in 150 ms.
     static let screensPerSecond = 1 / 1.5
-    static let releaseVelocity = 60.0
     private let queue = DispatchQueue(label: "glide", qos: .userInteractive)
     private let lock = NSLock()
     private var generation = 0
@@ -113,8 +123,8 @@ final class Glider {
             post(phaseChanged, last, direction * speed)
             frames.waitForNext()
         }
-        // A slow release makes the Dock take most of a second to settle, even at the very end.
-        post(phaseEnded, last, direction * Glider.releaseVelocity)
+        // Below about 6 the Dock takes most of a second to settle; much higher gives a visible kick.
+        post(phaseEnded, last, direction * releaseVelocity)
         lastFrameGaps = zip(times.dropFirst(), times).map { ($0 - $1) * 1000 }
     }
 
