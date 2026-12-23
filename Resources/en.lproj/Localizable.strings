@@ -1,0 +1,9 @@
+"working" = "Working";
+"needsAccess" = "Needs Accessibility access";
+"openSettings" = "Open Accessibility Settings…";
+"openAtLogin" = "Open at Login";
+"quit" = "Quit";
+"spaces" = "Trackpad: Spaces";
+"missionControl" = "Trackpad: Mission Control";
+"arrows" = "Control + arrows";
+"commandTab" = "Command + Tab";

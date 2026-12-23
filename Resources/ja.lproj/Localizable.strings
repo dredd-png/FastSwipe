@@ -1,0 +1,9 @@
+"working" = "動作中";
+"needsAccess" = "アクセシビリティの許可が必要です";
+"openSettings" = "アクセシビリティ設定を開く…";
+"openAtLogin" = "ログイン時に開く";
+"quit" = "終了";
+"spaces" = "トラックパッド：操作スペース";
+"missionControl" = "トラックパッド：Mission Control";
+"arrows" = "Control + 矢印キー";
+"commandTab" = "Command + Tab";

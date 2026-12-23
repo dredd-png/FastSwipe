@@ -1,0 +1,9 @@
+"working" = "Работает";
+"needsAccess" = "Нужен «Универсальный доступ»";
+"openSettings" = "Открыть «Универсальный доступ»…";
+"openAtLogin" = "Запускать при входе";
+"quit" = "Выйти";
+"spaces" = "Трекпад: рабочие столы";
+"missionControl" = "Трекпад: Mission Control";
+"arrows" = "Control + стрелки";
+"commandTab" = "Command + Tab";
